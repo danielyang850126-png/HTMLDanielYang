@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Daniel Yang's TimeTable</title>
+    <meta name="description" content="What's up" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+    <style>
+      :root {
+        --header-h: 50px; /* 头部高度 */
+      }
+
+      body {
+        margin: 0;
+        background-color: #eee;
+        overflow: auto; /* 防止双滚动条 */
+      }
+
+      .flex {
+        display: flex;
+      }
+
+      .flex1 {
+        flex: 1;
+      }
+
+      .column {
+        flex-direction: column;
+      }
+
+      .yinYing {
+        box-shadow: rgb(0 0 0 / 20%) 0px 2px 1px -1px,
+          rgb(0 0 0 / 14%) 0px 1px 1px 0px, rgb(0 0 0 / 12%) 0px 1px 3px 0px;
+      }
+
+      .baiSe {
+        background-color: #fff;
+      }
+
+      .mg8 {
+        margin: 8px;
+      }
+
+      .mgr8 {
+        margin-right: 8px;
+      }
+
+      .mgt8 {
+        margin-top: 8px;
+      }
+
+      .shuJu {
+        height: 100px;
+      }
+
+      .lieBiaoXiang {
+        height: 160px;
+      }
+
+      .daoHang {
+        padding: 10px 20px;
+        border-bottom: 1px solid white;
+        font-size: 16px;
+        font-family:Calibri, sans-serif;
+        color: grey;
+      }
+
+      .neiRong::-webkit-scrollbar {
+        display: none; /* 隐藏滚动条 */
+      }
+
+      /* 顶部头部栏 */
+      .toubu {
+        height: var(--header-h);
+        width: 100%;
+        background-color: darkgreen;
+        color: white;
+        display: flex;
+        font-size: 18px;
+        align-items: center;
+        padding: 0 11px;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 10;
+      }
+
+      /* 主体区整体下移，避免头部遮挡 */
+       .main {
+        margin-top: var(--header-h);
+        height: calc(100vh - var(--header-h));
+        overflow: auto;
+      }
+       .sidebar-footer{
+        position: sticky;            /* 保持在侧栏底部区域内 */
+        bottom: 0;
+        padding: 16px 12px 20px;
+        border-top: 1px solid #ddd;
+        background: #fff;
+      }
+       .sidebar-footer .copyright{
+        font: 12px/1.6 Calibri, sans-serif;
+        color: #999;
+        margin-bottom: 8px;
+      }
+       .sidebar-footer .contact-link{
+        font: 14px/1.6 Calibri, sans-serif;
+        color: #6a6a6a;
+        text-decoration: none;
+        transition: filter .15s ease, color .15s ease;
+      }
+       .sidebar-footer .contact-link:hover{
+        color: #000;         
+        filter: brightness(1.15);
+        cursor: pointer;
+      }
+/* 导航栏文字 hover 效果：只出现灰色下划线 */
+       .sidebar-link {
+         color: grey;                        /* 默认灰色 */
+         text-decoration: none;              /* 默认无下划线 */
+         transition: all 0.2s ease;
+      }
+
+       .sidebar-link:hover {
+         text-decoration: underline;         /* 出现下划线 */
+         text-decoration-color: #b0b0b0;     /* 下划线浅灰色 */
+         text-underline-offset: 3px;         /* 下划线与文字间距 */
+         cursor: pointer;
+      }
+
+
+
+         </style>
+  </head>
+
+  <body class="flex column">
+    <!-- top -->
+    <div class="toubu yinYing">Daniel Yang's Timetable</div>
+
+    <!-- 主体内容整体容器 -->
+    <div class="flex flex1 main" style="overflow: hidden">
+      <!-- sidebar -->
+      <div
+        style="width: 200px; height: 1200px; z-index: 3;overflow: hidden"
+        class="ceBian flex column baiSe yinYing"
+      >
+        <!-- profile -->
+        <div
+          style="
+            padding:15px;
+            align-items: center;
+            
+            border-bottom: 1px solid #999;
+          "
+          class="flex"
+        >
+          <img
+            alt="logo"
+            src="image/Profile.png"
+            width="40px"
+            height="40px"
+          />
+          <div style="margin-left: 12px">Daniel Yang</div>
+        </div>
+
+        <!-- 导航栏 -->
+        <div style="margin-left: 3px" class="flex1">
+          <div
+          style="
+            padding:15px;
+            align-items: center;
+            margin-top: 30px
+          "
+          class="flex"
+        >
+          <img
+            alt="logo"
+            src="image/My Daymap.png"
+            width="30px"
+            height=30px"
+          />
+          <div class="sidebar-link" style="
+          margin-left: 3px;
+          font-family: Calibri, sans-serif;
+          font-size: 13px;
+          color: grey;
+          ">My Daymap</div>
+        </div>
+
+
+          <div
+          style="
+            padding:15px;
+            align-items: center;
+            
+          "
+          class="flex"
+        >
+          <img
+            alt="logo"
+            src="Image/home.png"
+            width="30px"
+            height=30px"
+          />
+          <div class="sidebar-link" style="
+          margin-left: 3px;
+          font-family: Calibri, sans-serif;
+          font-size: 13px;
+          color: grey;
+          ">Home</div>
+        </div>
+
+
+          <div
+          style="
+            padding:15px;
+            align-items: center;
+            
+          "
+          class="flex"
+        >
+          <img
+            alt="logo"
+            src="Image/Portfolio.png"
+            width="30px"
+            height=30px"
+          />
+          <div class="sidebar-link" style="
+          margin-left: 3px;
+          font-family: Calibri, sans-serif;
+          font-size: 13px;
+          color: grey;
+          ">Portfolio</div>
+        </div>
+
+
+          <div
+          style="
+            padding:15px;
+            align-items: center;
+            
+          "
+          class="flex"
+        >
+          <img
+            alt="logo"
+            src="Image/Communication.png"
+            width="30px"
+            height=30px"
+          />
+          <div class="sidebar-link" style="
+          margin-left: 3px;
+          font-family: Calibri, sans-serif;
+          font-size: 13px;
+          color: grey;
+          ">Communcation</div>
+        </div>
+
+
+          <div
+          style="
+            padding:15px;
+            align-items: center;
+            
+          "
+          class="flex"
+        >
+          <img
+            alt="logo"
+            src="image/Assessment.png"
+            width="30px"
+            height=30px"
+          />
+          <div class="sidebar-link" style="
+          margin-left: 3px;
+          font-family: Calibri, sans-serif;
+          font-size: 13px;
+          color: grey;
+          ">Assessment</div>
+        </div>
+
+
+          <div
+          style="
+            padding:15px;
+            align-items: center;
+            
+          "
+          class="flex"
+        >
+          <img
+            alt="logo"
+            src="image/Curriculum.png"
+            width="30px"
+            height="30px"
+          />
+          <div class="sidebar-link" style="
+          margin-left: 3px;
+          font-family: Calibri, sans-serif;
+          font-size: 13px;
+          color: grey;
+          ">Curriculum</div>
+        </div>
+
+
+          <div
+          style="
+            padding:15px;
+            align-items: center;
+            
+          "
+          class="flex"
+        >
+          <img
+            alt="logo"
+            src="image/Calendars.png"
+            width="30px"
+            height="30px"
+          />
+          <div class="sidebar-link" style="
+          margin-left: 3px;
+          font-family: Calibri, sans-serif;
+          font-size: 13px;
+          color: grey;
+          ">Calendars</div>
+        </div>
+        <!-- 放在侧边栏末尾 -->
+        <div style="margin-top: 220px;" class="sidebar-footer">
+          <div style="margin-top: 25px;" class="copyright">© 2025 Daniel Yang. All rights reserved.</div>
+          <a class="contact-link" href="contact.html">Have a problem? Click here to contact the handsome programmer
+            :-) </a>
+        </div>
+
+
+
+        </div>
+      </div>
+
+      <!-- main part -->
+      <div class="flex flex1 column" style="min-height:0;">
+
+        <!-- content -->
+        <div class="flex flex1 neiRong" style="min-height:0;">
+
+          <!-- left -->
+          <div style="flex: 3; min-height:0;" class="flex column mg8">
+
+            <!-- timetable -->
+            <div class="flex column" style="flex:3; min-height:0; width:800px">
+              <div class="baiSe yinYing" style="flex:1; min-height:0; overflow:hidden;">
+                <img src="image/Timetable2.png"
+                alt="timetable"
+                style="display:block; width:800px; height: 1216px; max-width:none; height:auto;"/>
+                
+
+              </div>
+            </div>
+
+            <!-- list -->
+            <div class="flex column">
+              <div class="lieBiaoXiang mgt8 baiSe yinYing"
+              style="flex:1; min-height:0; overflow:auto;">
+            </div>
+
+            </div>
+          </div>
+
+          <!-- right -->
+          <div style="flex: 1" class="youQu flex column mgr8 mgt8">
+            <div style="width: 720px; height: 292px; overflow: hidden" class="baiSe yinYing">
+              <img src="image/Screenshot 2025-10-24 at 1.20.11 pm.png"
+              style="width: 720px; height: 374px; display: block"/>
+ 
+            </div>
+            <div style="height: 292px; overflow: hidden" class="mgt8 baiSe yinYing">
+              <img src="image/Sec.png"
+              style="width: 720px; height: 374px; display: block"/>
+            </div>
+            <div style="height: 292px; overflow: auto" class="mgt8 baiSe yinYing">
+              <img src="image/disi.png"
+              style="width: 720px; height: 375px; display: block"/>
+              
+
+
+            
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
